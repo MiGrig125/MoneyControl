@@ -1,0 +1,308 @@
+/* Theme tokens also cover browser-native controls and generated SVG charts. */
+:root {
+  color-scheme: light;
+}
+.theme-toggle {
+  min-width: 38px;
+  min-height: 38px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+[data-theme="dark"] .theme-sun {
+  display: block;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #141d1a;
+  --white: #1c2823;
+  --ink: #e1ebe4;
+  --muted: #a5b7ac;
+  --line: #34473c;
+  --blue: #a1c9ac;
+  --blue-hover: #bcddc4;
+  --navy: #294e40;
+  --green: #7ed2b3;
+  --red: #f4a3ae;
+  --shadow: 0 5px 25px #00000014;
+}
+[data-theme="dark"] :is(.card, .stat, .tip, dialog, .goal) {
+  background: var(--white);
+  border-color: var(--line);
+}
+[data-theme="dark"] .stat.balance {
+  background: var(--navy);
+  border-color: #406c58;
+}
+[data-theme="dark"] :is(.balance > div:first-child, .balance small) {
+  color: #c4dacd;
+}
+[data-theme="dark"]
+  :is(
+    nav a,
+    .breadcrumb,
+    .breadcrumb b,
+    .local-badge,
+    .workspace-label,
+    .sidebar-bottom,
+    .sidebar-bottom b,
+    .sidebar-bottom p,
+    .profile small,
+    .eyebrow,
+    .stat > div:first-child,
+    .stat small,
+    .period-date,
+    .segmented button,
+    .chart-legend,
+    .category-row > span,
+    .category-row small,
+    .transaction-name small,
+    .tip-badge,
+    .disclaimer,
+    .goal p,
+    .goal-amount span,
+    .goal-bottom,
+    .trash-item small,
+    footer,
+    footer span,
+    footer small,
+    .muted,
+    form label,
+    .motion-setting small,
+    .account-tag,
+    th,
+    td
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"] :is(.transaction-name b, .tip h3, .category-row b) {
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    nav a.active,
+    nav a:hover,
+    .segmented,
+    .feature-icon,
+    .goal-icon,
+    .neutral,
+    .category-icon,
+    .tip > span,
+    .empty-icon,
+    .close,
+    .row-button:hover,
+    nav a small
+  ) {
+  background: #2b4033;
+  color: #b9d7bd;
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    .icon-button,
+    .secondary,
+    .quick-action,
+    form input,
+    form select,
+    .filters input,
+    .filters select
+  ) {
+  background: #17231d;
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    .secondary:hover,
+    .quick-action:hover,
+    .icon-button:hover,
+    tbody tr:hover
+  ) {
+  background: #2b4033;
+  border-color: #6c977c;
+}
+[data-theme="dark"] :is(.primary, .progress > div) {
+  background: var(--blue);
+  color: #142b20;
+}
+[data-theme="dark"] .primary:hover {
+  background: var(--blue-hover);
+}
+[data-theme="dark"] :is(.segmented button.active, .goal-empty-art i) {
+  background: #3b5745;
+  color: #e1ebe4;
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(.quick-strip, .budget-card, .goal-empty, .account-cover) {
+  background: linear-gradient(115deg, #263b2e, #1e2d24);
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    .quick-strip b,
+    .quick-symbol,
+    .budget-heading h2,
+    .budget-numbers b,
+    .account-cover .eyebrow
+  ) {
+  color: #b9d7bd;
+}
+[data-theme="dark"] :is(.quick-strip p, .budget-heading p, .budget-numbers) {
+  color: var(--muted);
+}
+[data-theme="dark"] .tip p {
+  color: var(--muted);
+}
+[data-theme="dark"] .progress {
+  background: #34473c;
+}
+[data-theme="dark"] .progress.risk > div {
+  background: #dfaa54;
+}
+[data-theme="dark"] .progress.exceeded > div {
+  background: var(--red);
+}
+[data-theme="dark"] .positive {
+  color: var(--green);
+  background: #203e32;
+}
+[data-theme="dark"] .negative {
+  color: var(--red);
+  background: #442d34;
+}
+[data-theme="dark"] .amount-income {
+  color: var(--green);
+}
+[data-theme="dark"] :is(.amount-expense, .error) {
+  color: var(--red);
+}
+[data-theme="dark"] :is(td, .search, .goal-empty-art, .account-avatar) {
+  border-color: var(--line);
+}
+[data-theme="dark"] .goal-empty-art {
+  background: #304635;
+  color: #b9d7bd;
+}
+[data-theme="dark"] .hue-1 {
+  background: #233d39;
+  color: #a5d0c2;
+}
+[data-theme="dark"] .hue-2 {
+  background: #443b2a;
+  color: #dfc49a;
+}
+[data-theme="dark"] .trend text {
+  fill: var(--muted);
+}
+[data-theme="dark"] .trend line {
+  stroke: var(--line);
+}
+[data-theme="dark"] .trend > p {
+  background: var(--white);
+}
+[data-theme="dark"] #donut-chart circle:not(.chart-ring) {
+  stroke: var(--line);
+}
+[data-theme="dark"] #donut-chart text {
+  fill: var(--muted);
+}
+[data-theme="dark"] #donut-chart text:last-child {
+  fill: var(--ink);
+}
+[data-theme="dark"] .warning {
+  background: #413823;
+  border-color: #77633b;
+  color: #f0d8a1;
+}
+[data-theme="dark"] dialog::backdrop {
+  background: #070d0bc4;
+}
+[data-theme="dark"] :is(button, a, input, select):focus-visible {
+  outline-color: #a1c9ac;
+}
+[data-theme="dark"] input::placeholder {
+  color: #8fa498;
+  opacity: 1;
+}
+[data-theme="dark"] :is(form input:hover, form select:hover) {
+  border-color: #6c977c;
+}
+[data-theme="dark"] :is(.card:hover, .goal:hover, .tip:hover) {
+  border-color: #4b6855;
+}
+[data-theme="dark"] #toast {
+  background: #365d49;
+}
+@media (max-width: 700px) {
+  .header-actions .theme-toggle {
+    min-width: 34px;
+    min-height: 34px;
+  }
+}
+
+/* Currency entry keeps the saved KZT total visible before confirmation. */
+.conversion-fields {
+  padding: 0 15px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin-top: 16px;
+}
+.conversion-fields label {
+  display: block;
+}
+.conversion-fields input {
+  display: block;
+  margin-top: 8px;
+}
+.conversion-fields p {
+  font-size: 11px;
+  margin: 0;
+}
+.conversion-preview {
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 16px 0;
+}
+.transaction-name .conversion-note {
+  display: block;
+  max-width: 240px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rate-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.rate-actions a {
+  font-size: 10px;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.conversion-fields #auto-rate-status {
+  margin-top: 10px;
+  color: var(--ink);
+}

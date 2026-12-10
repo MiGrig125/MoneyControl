@@ -1,0 +1,44 @@
+Evaluation Only. Created with Aspose.Words. Copyright 2003-2026 Aspose Pty Ltd.
+9
+Список литературы
+1 MoneyControl 1.0.0. Описание проекта и исходные файлы приложения. 
+– 24.11.2026. – Внутренние материалы проекта (README.md, index.html, js/).
+2 Проверка релиза MoneyControl 1.0.0. – 24.11.2026. – Внутренние 
+материалы проекта (TESTING.md, tests/, test-results/).
+3 Wallet – Personal & Family Finance Manager / BudgetBakers. – URL: 
+https://budgetbakers.com/en/products/wallet/ (дата обращения: 24.11.2026).
+4 Wallet Web App / BudgetBakers. – URL: 
+https://support.budgetbakers.com/hc/en-us/articles/7181432342034 (дата 
+обращения: 24.11.2026).
+5 Setup Budgets / BudgetBakers. – URL: 
+https://support.budgetbakers.com/hc/en-us/articles/7076953735314 (дата 
+обращения: 24.11.2026).
+6 Setting up Goals / BudgetBakers. – URL: 
+https://support.budgetbakers.com/hc/en-us/articles/7181571852690 (дата 
+обращения: 24.11.2026).
+7 How to export transactions from Wallet / BudgetBakers. – URL: 
+https://support.budgetbakers.com/hc/en-us/articles/7151606064018 (дата 
+обращения: 24.11.2026).
+8 CoinKeeper. Возможности и тарифы. – URL: https://coinkeeper.me/ 
+(дата обращения: 24.11.2026).
+9 Plans and pricing / Spendee. – URL: https://www.spendee.com/pricing/ 
+(дата обращения: 24.11.2026).
+10 Spendee Web App / Spendee. – URL: 
+https://www.spendee.com/help/web-app/ (дата обращения: 24.11.2026).
+11 Features / YNAB. – URL: https://www.ynab.com/features (дата 
+обращения: 24.11.2026).
+12 Exporting Plan Data in YNAB / YNAB. – URL: 
+https://support.ynab.com/en_us/how-to-export-plan-data-Sy_CouWA9 (дата 
+обращения: 24.11.2026).
+13 Pricing / YNAB. – URL: https://www.ynab.com/pricing (дата 
+обращения: 24.11.2026).
+14 Free YNAB for College Students / YNAB. – URL: 
+https://www.ynab.com/college (дата обращения: 24.11.2026).
+15 Money Manager. Features / Realbyte. – URL: https://realbyteapps.com/ 
+(дата обращения: 24.11.2026).
+16 Money Manager Expense & Budget / Realbyte // Google Play. – URL: 
+https://play.google.com/store/apps/details?id=com.realbyteapps.moneymanagerfree 
+(дата обращения: 24.11.2026).
+17 How to use PC Manager / Realbyte. – URL: 
+https://help.realbyteapps.com/hc/en-us/articles/360043758513 (дата обращения: 
+24.11.2026).

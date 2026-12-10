@@ -1,0 +1,157 @@
+[
+  {
+    "theme": "light",
+    "section": "overview",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "transactions",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "analytics",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "budget",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "goals",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "tips",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "trash",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "settings",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "section": "account",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "section": "overview",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              "button[data-period=\"month\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #a5b7ac, background color: #3b5745, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "section": "transactions",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              "button[data-period=\"month\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #a5b7ac, background color: #3b5745, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "section": "analytics",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              "button[data-period=\"month\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #a5b7ac, background color: #3b5745, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "section": "budget",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              "button[data-period=\"month\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #a5b7ac, background color: #3b5745, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "section": "goals",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "section": "tips",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              "button[data-period=\"month\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #a5b7ac, background color: #3b5745, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "section": "trash",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "section": "settings",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "section": "account",
+    "violations": []
+  }
+]

@@ -1,0 +1,163 @@
+{
+  "app": "MoneyControl",
+  "version": 2,
+  "exportedAt": "2026-11-23T04:45:20.031Z",
+  "data": {
+    "transactions": [
+      {
+        "id": "demo-0",
+        "type": "income",
+        "amount": 420000,
+        "category": "Зарплата",
+        "description": "Зарплата за месяц",
+        "date": "2026-11-01",
+        "demo": true
+      },
+      {
+        "id": "demo-1",
+        "type": "income",
+        "amount": 65000,
+        "category": "Подработка",
+        "description": "Дизайн презентации",
+        "date": "2026-11-03",
+        "demo": true
+      },
+      {
+        "id": "demo-2",
+        "type": "expense",
+        "amount": 28500,
+        "category": "Продукты",
+        "description": "Продукты на неделю",
+        "date": "2026-11-02",
+        "demo": true
+      },
+      {
+        "id": "demo-3",
+        "type": "expense",
+        "amount": 8500,
+        "category": "Транспорт",
+        "description": "Проезд и такси",
+        "date": "2026-11-02",
+        "demo": true
+      },
+      {
+        "id": "demo-4",
+        "type": "expense",
+        "amount": 18000,
+        "category": "Развлечения",
+        "description": "Кино и встреча с друзьями",
+        "date": "2026-11-03",
+        "demo": true
+      },
+      {
+        "id": "demo-5",
+        "type": "expense",
+        "amount": 32000,
+        "category": "Покупки",
+        "description": "Осенняя одежда",
+        "date": "2026-11-04",
+        "demo": true
+      },
+      {
+        "id": "demo-6",
+        "type": "expense",
+        "amount": 12000,
+        "category": "Здоровье",
+        "description": "Аптека",
+        "date": "2026-11-04",
+        "demo": true
+      },
+      {
+        "id": "demo-7",
+        "type": "expense",
+        "amount": 35000,
+        "category": "Образование",
+        "description": "Курс английского",
+        "date": "2026-11-05",
+        "demo": true
+      },
+      {
+        "id": "demo-8",
+        "type": "expense",
+        "amount": 42000,
+        "category": "Коммунальные услуги",
+        "description": "Квартплата и интернет",
+        "date": "2026-11-05",
+        "demo": true
+      },
+      {
+        "id": "demo-9",
+        "type": "expense",
+        "amount": 3500,
+        "category": "Другое",
+        "description": "Мелкие расходы",
+        "date": "2026-11-01",
+        "demo": true
+      },
+      {
+        "id": "demo-10",
+        "type": "income",
+        "amount": 390000,
+        "category": "Зарплата",
+        "description": "Зарплата прошлого месяца",
+        "date": "2026-10-01",
+        "demo": true
+      },
+      {
+        "id": "demo-11",
+        "type": "expense",
+        "amount": 215000,
+        "category": "Другое",
+        "description": "Расходы прошлого месяца",
+        "date": "2026-10-20",
+        "demo": true
+      },
+      {
+        "id": "eb15cc61-cece-4209-a821-d9077516e091",
+        "type": "income",
+        "amount": 10000.55,
+        "category": "Подарки",
+        "description": "Подарок",
+        "date": "2026-11-23",
+        "demo": false
+      },
+      {
+        "id": "6d96f437-b377-4b96-83eb-9c211e2a56d4",
+        "type": "expense",
+        "amount": 2250.25,
+        "category": "Продукты",
+        "description": "=Тест расход",
+        "date": "2026-11-23",
+        "demo": false
+      },
+      {
+        "id": "5d31bee4-4737-48ae-ab70-4456428cde56",
+        "type": "expense",
+        "amount": 2250.25,
+        "category": "Продукты",
+        "description": "=Тест расход",
+        "date": "2026-11-23",
+        "demo": false
+      }
+    ],
+    "trash": [],
+    "goals": [
+      {
+        "id": "c4f923ba-c66a-4e4a-8ab3-e7fa46949377",
+        "name": "Отпуск у моря",
+        "target": 500000,
+        "saved": 550000,
+        "date": "2027-07-01"
+      }
+    ],
+    "budgets": {
+      "2026-11": 100000
+    },
+    "period": "month",
+    "sort": "asc",
+    "range": {
+      "from": "2026-01-01",
+      "to": "2026-01-31"
+    }
+  }
+}

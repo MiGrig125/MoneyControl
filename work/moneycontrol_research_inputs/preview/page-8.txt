@@ -1,0 +1,44 @@
+Evaluation Only. Created with Aspose.Words. Copyright 2003-2026 Aspose Pty Ltd.
+8
+Список литературы
+1 MoneyControl 1.0.0. Описание проекта и исходные файлы приложения. 
+– 24.11.2026. – Внутренние материалы проекта (README.md, index.html, js/).
+2 Проверка релиза MoneyControl 1.0.0. – 24.11.2026. – Внутренние 
+материалы проекта (TESTING.md, tests/, test-results/).
+3 Wallet – Personal & Family Finance Manager / BudgetBakers (дата 
+обращения 24.11.2026).
+URL: https://budgetbakers.com/en/products/wallet/
+4 Wallet Web App / BudgetBakers (дата обращения 24.11.2026).
+URL: https://support.budgetbakers.com/hc/en-us/articles/7181432342034
+5 Setup Budgets / BudgetBakers (дата обращения 24.11.2026).
+URL: https://support.budgetbakers.com/hc/en-us/articles/7076953735314
+6 Setting up Goals / BudgetBakers (дата обращения 24.11.2026).
+URL: https://support.budgetbakers.com/hc/en-us/articles/7181571852690
+7 How to export transactions from Wallet / BudgetBakers (дата обращения 
+24.11.2026).
+URL: https://support.budgetbakers.com/hc/en-us/articles/7151606064018
+8 CoinKeeper. Возможности и тарифы (дата обращения 24.11.2026).
+URL: https://coinkeeper.me/
+9 Plans and pricing / Spendee (дата обращения 24.11.2026).
+URL: https://www.spendee.com/pricing/
+10 Spendee Web App / Spendee (дата обращения 24.11.2026).
+URL: https://www.spendee.com/help/web-app/
+11 Features / YNAB (дата обращения 24.11.2026).
+URL: https://www.ynab.com/features
+12 Exporting Plan Data in YNAB / YNAB (дата обращения 24.11.2026).
+URL: https://support.ynab.com/en_us/how-to-export-plan-data-Sy_CouWA9
+13 Pricing / YNAB (дата обращения 24.11.2026).
+URL: https://www.ynab.com/pricing
+14 Free YNAB for College Students / YNAB (дата обращения 24.11.2026).
+URL: https://www.ynab.com/college
+15 Money Manager. Features / Realbyte (дата обращения 24.11.2026).
+URL: https://realbyteapps.com/
+16 Money Manager Expense & Budget / Realbyte // Google Play (дата 
+обращения 24.11.2026).
+URL: 
+https://play.google.com/store/apps/details?id=com.realbyteapps.moneymanagerfree
+17 How to use PC Manager / Realbyte (дата обращения 24.11.2026).
+URL: https://help.realbyteapps.com/hc/en-us/articles/360043758513
+18 Backup Measures and Data Loss / BudgetBakers (дата обращения 
+24.11.2026).
+URL: https://support.budgetbakers.com/hc/en-us/articles/10105401036690

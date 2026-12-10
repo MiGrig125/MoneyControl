@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="MoneyControl – локальный менеджер личных финансов в тенге"
+    />
+    <title>MoneyControl – умный контроль финансов</title>
+    <meta name="theme-color" content="#224b42" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://open.er-api.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/release.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <aside class="sidebar">
+      <div class="sidebar-heading">
+      <a class="brand" href="#overview"
+        ><span class="brand-icon"
+          ><img src="assets/favicon.svg" width="36" height="36" alt=""
+        /></span>
+        MoneyControl</a
+      >
+        <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-navigation">
+          <svg class="menu-open-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg class="menu-close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <div class="workspace-label">ЛИЧНЫЕ ФИНАНСЫ</div>
+      <nav id="primary-navigation" aria-label="Основная навигация">
+        <a href="#overview" data-page="overview" title="Обзор" tabindex="0"
+          ><span data-icon="grid"></span><span>Обзор</span></a
+        >
+        <a href="#transactions" data-page="transactions" title="Операции" tabindex="0"
+          ><span data-icon="swap"></span><span>Операции</span></a
+        >
+        <a href="#analytics" data-page="analytics" title="Аналитика" tabindex="0"
+          ><span data-icon="chart"></span><span>Аналитика</span></a
+        >
+        <a href="#budget" data-page="budget" title="Бюджет" tabindex="0"
+          ><span data-icon="wallet"></span><span>Бюджет</span></a
+        >
+        <a href="#goals" data-page="goals" title="Цели" tabindex="0"
+          ><span data-icon="target"></span><span>Цели накоплений</span
+          ><small>Новое</small></a
+        >
+        <a href="#tips" data-page="tips" title="Советы" tabindex="0"
+          ><span data-icon="spark"></span><span>Советы</span></a
+        >
+        <a href="#trash" data-page="trash" title="Корзина" tabindex="0"
+          ><span data-icon="trash"></span><span>Корзина</span
+          ><small id="trash-count">0</small></a
+        >
+        <a href="#account" data-page="account" title="Личный кабинет" tabindex="0"
+          ><span data-icon="user"></span><span>Личный кабинет</span></a
+        >
+        <a href="#settings" data-page="settings" title="Данные" tabindex="0"
+          ><span data-icon="settings"></span><span>Мои данные</span></a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-icon" data-icon="shield"></div>
+        <b>Ваши деньги – ваши данные</b>
+        <p>Всё хранится только в этом браузере. Без регистрации.</p>
+      </div>
+      <a href="#account" class="profile"
+        ><span data-profile-initial>Я</span>
+        <div>
+          <b data-profile-name>Личный кабинет</b
+          ><small>Локальный профиль · KZT</small>
+        </div></a
+      >
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div class="breadcrumb">
+          Личный кабинет <span>/</span> <b id="crumb">Обзор</b>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            aria-label="Ночная тема"
+            aria-pressed="false"
+            title="Включить ночную тему"
+          >
+            <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"
+              /></svg
+            ><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </svg></button
+          ><span class="local-badge"><i></i> Данные на устройстве</span
+          ><a
+            class="icon-button"
+            href="#settings"
+            aria-label="Резервные копии"
+            data-icon="shield"
+          ></a
+          ><a
+            href="#account"
+            class="avatar"
+            data-profile-initial
+            aria-label="Открыть личный кабинет"
+            >Я</a
+          >
+        </div>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <noscript><p class="warning">Для работы MoneyControl включите JavaScript в настройках браузера. Данные обрабатываются на вашем устройстве.</p></noscript>
+        <div id="storage-warning" class="warning" hidden role="alert"></div>
+        <div id="demo-notice" class="demo-notice" hidden><span>Сейчас в расчётах есть демонстрационные операции.</span><button type="button" class="text-button" id="start-own-data">Начать со своих данных</button></div>
+        <div id="tab-conflict" class="warning" hidden role="alert">Данные изменились в другой вкладке. Скачайте копию текущих данных, если нужно сохранить несохранённые изменения, затем обновите страницу.<button type="button" class="secondary" id="conflict-backup">Скачать текущую копию</button><button type="button" class="secondary" id="reload-data">Обновить страницу</button></div>
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">ЛИЧНЫЙ ФИНАНСОВЫЙ ПОМОЩНИК</div>
+            <h1 id="page-title">Финансы под контролем</h1>
+            <p id="page-description">
+              Вся картина ваших денег – в одном месте.
+            </p>
+          </div>
+          <button class="primary" id="add-transaction">
+            <span data-icon="plus"></span> Добавить операцию
+          </button>
+        </div>
+        <div class="period-toolbar">
+          <div class="segmented" role="group" aria-label="Период анализа">
+            <button data-period="month">Этот месяц</button
+            ><button data-period="lastmonth">Прошлый месяц</button
+            ><button data-period="year">Этот год</button
+            ><button data-period="all">Всё время</button
+            ><button data-period="custom">Выбрать даты</button>
+          </div>
+          <span class="period-date"
+            ><span data-icon="calendar"></span><span id="period-label"></span
+          ></span>
+        </div>
+        <form id="range-form" class="range-form" hidden>
+          <label
+            >С
+            <input
+              type="date"
+              id="range-from"
+              min="1900-01-01"
+              max="2100-12-31"
+              required /></label
+          ><label
+            >По
+            <input
+              type="date"
+              id="range-to"
+              min="1900-01-01"
+              max="2100-12-31"
+              required /></label
+          ><button class="secondary">Применить</button
+          ><span id="range-error" class="error" role="alert"></span>
+        </form>
+        <section class="stats" aria-label="Финансовые показатели">
+          <article class="stat balance">
+            <div>Общий баланс <span data-icon="wallet"></span></div>
+            <strong id="balance">0 ₸</strong
+            ><small>По всем операциям за всё время</small>
+            <div class="balance-decoration"></div>
+          </article>
+          <article class="stat">
+            <div>
+              Доходы за период
+              <span class="stat-icon positive" data-icon="down"></span>
+            </div>
+            <strong id="income">0 ₸</strong
+            ><small><i class="dot income"></i> Поступления в ваш бюджет</small>
+          </article>
+          <article class="stat">
+            <div>
+              Расходы за период
+              <span class="stat-icon negative" data-icon="up"></span>
+            </div>
+            <strong id="expense">0 ₸</strong
+            ><small
+              ><i class="dot expense"></i> Осознанно следим за тратами</small
+            >
+          </article>
+          <article class="stat">
+            <div>
+              Разница за период
+              <span class="stat-icon neutral" data-icon="coins"></span>
+            </div>
+            <strong id="period-net">0 ₸</strong
+            ><small id="saving-rate">Доходы минус расходы</small>
+          </article>
+        </section>
+        <section data-view="overview" class="quick-strip">
+          <div>
+            <span class="quick-symbol" data-icon="spark"></span>
+            <div>
+              <b>Большие планы начинаются с маленьких привычек</b>
+              <p>
+                Записывайте расходы сегодня, чтобы уверенно планировать завтра.
+              </p>
+            </div>
+          </div>
+          <div class="quick-buttons">
+            <button class="quick-action" id="quick-expense">
+              <span data-icon="up"></span> Расход</button
+            ><button class="quick-action" id="quick-income">
+              <span data-icon="down"></span> Доход
+            </button>
+          </div>
+        </section>
+        <div data-view="overview analytics" class="chart-grid">
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <h2>Доходы и расходы</h2>
+                <p>Движение денег за выбранный период</p>
+              </div>
+              <span class="chart-legend"
+                ><i class="dot income"></i> Доходы
+                <i class="dot expense"></i> Расходы</span
+              >
+            </div>
+            <div id="trend-chart" class="trend"></div>
+          </section>
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <h2>Куда уходят деньги</h2>
+                <p>Расходы по категориям</p>
+              </div>
+              <span class="card-icon" data-icon="chart"></span>
+            </div>
+            <div class="donut-layout">
+              <div id="donut-chart"></div>
+              <div id="category-legend" class="category-legend"></div>
+            </div>
+          </section>
+        </div>
+        <section data-view="overview budget" class="card budget-card">
+          <div class="budget-heading">
+            <div>
+              <div class="eyebrow">ПЛАН НА МЕСЯЦ</div>
+              <h2>Месячный бюджет</h2>
+              <p>Следите за лимитом и оставляйте место для важного.</p>
+            </div>
+            <button id="edit-budget" class="secondary">
+              <span data-icon="edit"></span><span id="edit-budget-label">Изменить лимит</span>
+            </button>
+          </div>
+          <div class="budget-numbers">
+            <span>Потрачено <b id="budget-spent"></b></span
+            ><span>Лимит <b id="budget-limit"></b></span>
+          </div>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-label="Использование месячного бюджета"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div id="budget-bar"></div>
+          </div>
+          <div class="budget-numbers">
+            <span id="budget-status"></span><b id="budget-left"></b>
+          </div>
+        </section>
+        <section data-view="overview goals" class="card goals-section">
+          <div class="card-heading">
+            <div>
+              <div class="eyebrow">НА ШАГ БЛИЖЕ К МЕЧТЕ</div>
+              <h2>Ваши цели накоплений</h2>
+              <p>Намечайте цель и отмечайте прогресс в своём темпе</p>
+            </div>
+            <button class="secondary" id="add-goal">
+              <span data-icon="plus"></span> Новая цель
+            </button>
+          </div>
+          <div id="goals-list" class="goals-grid"></div>
+          <p class="disclaimer">
+            Накопления отмечаются вручную и не изменяют баланс операций.
+          </p>
+        </section>
+        <section data-view="overview transactions" class="card history">
+          <div class="card-heading">
+            <div>
+              <h2 id="history-title">История операций</h2>
+              <p id="history-count"></p>
+            </div>
+            <div class="history-actions"><button class="secondary" id="export-table-xlsx" title="Скачать найденные операции с учётом поиска, фильтров и сортировки"><span data-icon="download"></span> В Excel</button><button class="text-button" id="all-transactions">
+              Все операции <span data-icon="arrow"></span>
+            </button></div>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><span data-icon="search"></span
+              ><input
+                id="search"
+                type="search"
+                placeholder="Описание или категория"
+                aria-label="Поиск по описанию или категории" /></label
+            ><select id="filter-type" aria-label="Тип операции">
+              <option value="all">Все типы</option>
+              <option value="income">Доходы</option>
+              <option value="expense">Расходы</option></select
+            ><select id="filter-category" aria-label="Категория">
+              <option value="all">Все категории</option></select
+            ><select id="sort" aria-label="Сортировка">
+              <option value="desc">Сначала новые</option>
+              <option value="asc">Сначала старые</option>
+            </select>
+          </div>
+          <div class="history-filter-actions">
+            <label class="history-period"><input type="checkbox" id="filter-period" /> Только выбранный период</label>
+            <button type="button" class="text-button" id="reset-history-filters" hidden>Сбросить фильтры</button>
+          </div>
+          <dl class="history-totals" aria-label="Итоги по найденным операциям" id="history-totals" hidden>
+            <div><dt>Доходы</dt><dd id="history-income" class="positive-text"></dd></div>
+            <div><dt>Расходы</dt><dd id="history-expense" class="negative-text"></dd></div>
+            <div><dt>Разница</dt><dd id="history-balance"></dd></div>
+          </dl>
+          <div class="table-wrap" id="history-table">
+            <table role="table" aria-labelledby="history-title">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Операция / категория</th>
+                  <th scope="col" role="columnheader">Дата</th>
+                  <th scope="col" role="columnheader">Сумма</th>
+                  <th scope="col" role="columnheader"><span class="sr-only">Действия</span></th>
+                </tr>
+              </thead>
+              <tbody id="transaction-list" role="rowgroup"></tbody>
+            </table>
+          </div>
+          <div id="history-empty" class="empty" hidden></div>
+          <div id="history-pagination" class="history-pagination" hidden><button class="secondary" type="button" id="history-prev" aria-label="Предыдущая страница операций">Назад</button><span id="history-page" role="status"></span><button class="secondary" type="button" id="history-next" aria-label="Следующая страница операций">Далее</button></div>
+        </section>
+        <section data-view="overview tips" class="tips-section">
+          <div class="card-heading">
+            <div>
+              <h2>Маленькие шаги к большим целям</h2>
+              <p>Подсказки на основе ваших данных за выбранный период</p>
+            </div>
+            <span class="tip-badge"
+              ><span data-icon="spark"></span> Персональные подсказки</span
+            >
+          </div>
+          <div id="tips-list" class="tips-grid"></div>
+          <p class="disclaimer">
+            Подсказки работают по простым правилам и не являются индивидуальной
+            финансовой консультацией.
+          </p>
+        </section>
+        <section data-view="trash" class="card">
+          <div class="card-heading">
+            <div>
+              <h2>Удалённые операции</h2>
+              <p>Хранятся в этом браузере, пока вы не восстановите их.</p>
+            </div>
+            <button class="secondary" id="restore-all">
+              <span data-icon="restore"></span> Восстановить все
+            </button>
+          </div>
+          <div id="trash-list" class="trash-list"></div>
+        </section>
+        <section data-view="settings" class="data-grid">
+          <article class="card data-card">
+            <span class="feature-icon" data-icon="shield"></span>
+            <h2>Сохраните свою историю</h2>
+            <p>
+              Резервная копия JSON содержит операции, корзину, лимиты и цели.
+              Сохраните её отдельно, чтобы вернуться к своим данным в другом
+              браузере.
+            </p>
+            <button class="primary" id="export-json">
+              <span data-icon="download"></span> Скачать копию JSON
+            </button>
+          </article>
+          <article class="card data-card">
+            <span class="feature-icon" data-icon="upload"></span>
+            <h2>Перенесите данные</h2>
+            <p>
+              Добавьте записи из резервной копии MoneyControl. Существующие
+              записи и лимиты имеют приоритет; совпадения по идентификатору
+              пропускаются.
+            </p>
+            <button class="secondary" id="import-json">
+              <span data-icon="upload"></span> Загрузить копию JSON</button
+            ><input
+              type="file"
+              id="import-file"
+              accept=".json,application/json"
+              hidden
+            />
+            <p id="import-result" role="status"></p>
+          </article>
+          <article class="card data-card">
+            <span class="feature-icon" data-icon="file"></span>
+            <h2>Выгрузка в таблицу</h2>
+            <p>
+              Скачайте все активные операции в Excel (.xlsx) с итогами, фильтрами и числовыми суммами. Выгрузка с учётом поиска доступна над таблицей операций. CSV также доступен.
+            </p>
+            <button class="primary" id="export-xlsx"><span data-icon="download"></span> Скачать Excel (.xlsx)</button>
+            <button class="secondary" id="export-csv">
+              <span data-icon="download"></span> Скачать CSV
+            </button>
+          </article>
+          <article class="card data-card">
+            <span class="feature-icon" data-icon="restore"></span>
+            <h2>Демонстрационный набор</h2>
+            <p>
+              Начните с примеров или уберите их, чтобы вести личный бюджет.
+              Удалённые примеры попадут в корзину. Отредактированные записи
+              считаются личными.
+            </p>
+            <button id="demo-settings" class="secondary"></button>
+          </article>
+        </section>
+        <section data-view="settings" class="card privacy-card">
+          <h2>Хранение и конфиденциальность</h2>
+          <p>Операции и фото профиля остаются в этом браузере на этом устройстве. Сайт не отправляет их на сервер и не использует аналитику или рекламные cookies. Сервис ExchangeRate-API получает обычный запрос курсов и IP-адрес, без ваших операций. Хостинг может вести технические журналы посещений.</p>
+          <p>Очистка данных браузера удаляет записи. Переход на другой адрес сайта, устройство или браузер требует переноса JSON-копии. Фото и настройки профиля в финансовую копию не входят.</p>
+          <div class="privacy-actions"><button class="secondary" id="download-damaged" hidden><span data-icon="download"></span> Скачать исходную запись для восстановления</button><button class="secondary danger-button" id="erase-data"><span data-icon="trash"></span> Удалить мои данные с устройства</button></div>
+        </section>
+        <section data-view="account" class="account-layout">
+          <article class="card account-summary">
+            <div class="account-cover">
+              <span class="eyebrow">ВАШЕ ПРОСТРАНСТВО</span
+              ><span data-icon="spark"></span>
+            </div>
+            <div class="account-avatar" data-profile-initial>Я</div>
+            <h2 data-profile-name>Мой профиль</h2>
+            <p id="profile-caption">Личный финансовый маршрут</p>
+            <span class="account-tag"
+              ><i class="dot income"></i> Локальный профиль</span
+            >
+            <div class="account-metrics">
+              <div>
+                <strong id="account-transactions">0</strong
+                ><span>операций</span>
+              </div>
+              <div><strong id="account-goals">0</strong><span>целей</span></div>
+            </div>
+            <a href="#settings" class="secondary"
+              ><span data-icon="shield"></span> Резервные копии</a
+            >
+            <p class="disclaimer">
+              Профиль и финансы хранятся в этом браузере. Вход по паролю и
+              синхронизация между устройствами не подключены.
+            </p>
+          </article>
+          <article class="card account-editor">
+            <div class="card-heading">
+              <div>
+                <div class="eyebrow">ПУСТЬ БУДЕТ ПО-ВАШЕМУ</div>
+                <h2>Настройки профиля</h2>
+                <p>Небольшие детали, которые делают кабинет вашим.</p>
+              </div>
+              <span class="card-icon" data-icon="user"></span>
+            </div>
+            <form id="profile-form">
+              <div class="avatar-upload">
+                <div class="avatar-preview" id="avatar-preview" role="img" aria-label="Предпросмотр фотографии"><span data-avatar-placeholder data-icon="user"></span><img id="avatar-preview-image" alt="" hidden /></div>
+                <div><b>Фото профиля</b><p id="avatar-help">JPG, PNG или WebP до 5 МБ. Фото будет обрезано по центру и сохранено только в этом браузере.</p><div class="avatar-actions"><button class="secondary" type="button" id="upload-avatar"><span data-icon="upload"></span> Добавить фото</button><button class="text-button" type="button" id="remove-avatar" disabled>Удалить фото</button></div><input type="file" id="avatar-file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-help" hidden /><p id="avatar-status" role="status"></p></div>
+              </div>
+              <label
+                >Как вас называть<input
+                  id="profile-name"
+                  maxlength="50"
+                  placeholder="Ваше имя"
+                  autocomplete="given-name"
+                  required /></label
+              ><label
+                >Ваша финансовая мотивация<input
+                  id="profile-motto"
+                  maxlength="100"
+                  placeholder="Например, больше свободы для важного"
+              /></label>
+              <fieldset class="avatar-picker">
+                <legend>Цвет аватара</legend>
+                <label
+                  ><input
+                    type="radio"
+                    name="avatar-color"
+                    value="sage"
+                    checked
+                  /><span class="swatch sage">Аа</span
+                  ><span class="sr-only">Шалфей</span></label
+                ><label
+                  ><input type="radio" name="avatar-color" value="sand" /><span
+                    class="swatch sand"
+                    >Аа</span
+                  ><span class="sr-only">Песочный</span></label
+                ><label
+                  ><input type="radio" name="avatar-color" value="slate" /><span
+                    class="swatch slate"
+                    >Аа</span
+                  ><span class="sr-only">Графитовый</span></label
+                >
+              </fieldset>
+              <label class="motion-setting"
+                ><input id="profile-motion" type="checkbox" /><span
+                  >Плавные анимации<small
+                    >Мягкое появление карточек и переходы</small
+                  ></span
+                ></label
+              >
+              <div class="profile-form-footer">
+                <span id="profile-status" role="status"></span
+                ><button class="primary" type="submit">
+                  <span data-icon="check"></span> Сохранить профиль
+                </button>
+              </div>
+            </form>
+          </article>
+        </section>
+        <footer>
+          <button id="clear-demo" class="text-button">Убрать демоданные</button>
+          MoneyControl <span>Умный контроль финансов</span
+          ><small>Локальный менеджер личных финансов · <a href="#settings">Хранение и конфиденциальность</a></small>
+        </footer>
+      </main>
+    </div>
+    <dialog id="transaction-dialog" aria-labelledby="form-title">
+      <form id="transaction-form">
+        <div class="modal-heading">
+          <div>
+            <div class="eyebrow">ВАШИ ФИНАНСЫ</div>
+            <h2 id="form-title">Новая операция</h2>
+          </div>
+          <button
+            type="button"
+            class="close"
+            data-close
+            aria-label="Закрыть"
+            data-icon="close"
+          ></button>
+        </div>
+        <input id="transaction-id" type="hidden" /><label
+          >Тип операции<select id="type" required>
+            <option value="expense">Расход</option>
+            <option value="income">Доход</option>
+          </select></label
+        ><label
+          >Валюта операции<select id="currency">
+            <option value="KZT">KZT – Тенге</option>
+            <option value="USD">USD – Доллар США</option>
+            <option value="EUR">EUR – Евро</option>
+            <option value="RUB">RUB – Российский рубль</option>
+          </select></label
+        >
+        <div class="form-grid">
+          <label
+            >Сумма в выбранной валюте<input
+              id="amount"
+              type="number"
+              min="0.01"
+              max="999999999999"
+              step="0.01"
+              required
+              placeholder="0,00" /></label
+          ><label>Дата<input id="date" type="date" required /></label>
+        </div>
+        <div id="conversion-fields" class="conversion-fields" hidden>
+          <label
+            >Курс: тенге за 1 <span id="rate-currency">USD</span
+            ><input
+              id="exchange-rate"
+              type="number"
+              min="0.000001"
+              max="1000000"
+              step="0.000001"
+              inputmode="decimal"
+              placeholder="Укажите курс"
+              aria-describedby="rate-help"
+          /></label>
+          <p id="rate-help">
+            Курс подставляется автоматически. При необходимости укажите
+            фактический курс банка. Для операций за прошлые даты также
+            используется последний загруженный курс, его можно изменить.
+          </p>
+          <p id="auto-rate-status" role="status" aria-live="polite"></p>
+          <div class="rate-actions">
+            <button type="button" class="text-button" id="refresh-rates">
+              Обновить курсы</button
+            ><a
+              href="https://www.exchangerate-api.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Rates By Exchange Rate API</a
+            >
+          </div>
+        </div>
+        <p
+          id="conversion-preview"
+          class="conversion-preview"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <label>Категория<select id="category" required></select></label
+        ><label
+          >Описание<input
+            id="description"
+            required
+            maxlength="120"
+            placeholder="Например, продукты на неделю"
+        /></label>
+        <p id="form-error" class="error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="secondary" data-close>Отмена</button
+          ><button class="primary" type="submit">Сохранить операцию</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="budget-dialog" aria-labelledby="budget-form-title">
+      <form id="budget-form">
+        <div class="modal-heading">
+          <h2 id="budget-form-title">Месячный лимит</h2>
+          <button
+            type="button"
+            class="close"
+            data-close
+            aria-label="Закрыть"
+            data-icon="close"
+          ></button>
+        </div>
+        <p>
+          Лимит применяется к текущему календарному месяцу. Для каждого месяца
+          он сохраняется отдельно.
+        </p>
+        <label
+          >Лимит расходов, ₸<input
+            id="limit-input"
+            type="number"
+            min="0.01"
+            max="999999999999"
+            step="0.01"
+            required
+        /></label>
+        <div class="modal-actions">
+          <button type="button" class="secondary" data-close>Отмена</button
+          ><button class="primary">Сохранить лимит</button>
+          <button type="button" class="text-button danger-button" id="remove-budget" hidden>Снять лимит</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="goal-dialog" aria-labelledby="goal-title">
+      <form id="goal-form">
+        <div class="modal-heading">
+          <div>
+            <div class="eyebrow">ПЛАНИРУЙТЕ БОЛЬШЕ</div>
+            <h2 id="goal-title">Новая цель</h2>
+          </div>
+          <button
+            type="button"
+            class="close"
+            data-close
+            aria-label="Закрыть"
+            data-icon="close"
+          ></button>
+        </div>
+        <input type="hidden" id="goal-id" /><label
+          >Название цели<input
+            id="goal-name"
+            maxlength="60"
+            placeholder="Например, отпуск у моря"
+            required
+        /></label>
+        <div class="form-grid">
+          <label
+            >Нужно накопить, ₸<input
+              id="goal-target"
+              type="number"
+              min="0.01"
+              step="0.01"
+              max="999999999999"
+              required /></label
+          ><label
+            >Уже накоплено, ₸<input
+              id="goal-saved"
+              type="number"
+              min="0"
+              step="0.01"
+              max="999999999999"
+              required
+              value="0"
+          /></label>
+        </div>
+        <label
+          >Желаемая дата <span class="muted">необязательно</span
+          ><input id="goal-date" type="date" min="1900-01-01" max="2100-12-31"
+        /></label>
+        <p id="goal-error" class="error" role="alert"></p>
+        <div class="modal-actions">
+          <button class="secondary" type="button" data-close>Отмена</button
+          ><button class="primary">Сохранить цель</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" hidden><span id="toast-message" role="status"></span><button type="button" id="toast-undo" hidden>Отменить</button></div>
+    <dialog id="erase-dialog" aria-labelledby="erase-title">
+      <form id="erase-form">
+        <div class="modal-heading"><h2 id="erase-title">Удалить данные с устройства?</h2><button type="button" class="close" data-close aria-label="Закрыть" data-icon="close"></button></div>
+        <p>Будут удалены все операции, корзина, цели, лимиты и профиль с фотографией в этом браузере. Сначала скачайте резервную копию в разделе «Мои данные». Восстановить удалённое без копии нельзя.</p>
+        <label>Для подтверждения введите УДАЛИТЬ<input id="erase-confirm" autocomplete="off" required /></label>
+        <p id="erase-error" class="error" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary danger-button" type="submit">Удалить данные</button></div>
+      </form>
+    </dialog>
+    <script src="js/icons.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/budget.js"></script>
+    <script src="js/tips.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/rates.js"></script>
+    <script src="js/currency.js"></script>
+    <script src="js/excel.js"></script>
+    <script src="js/reliability.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

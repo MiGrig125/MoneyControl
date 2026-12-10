@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-05T08:31:43.675Z",
+  "baseline": {
+    "operations": 12,
+    "balance": "480 500 ₸",
+    "period": "ноябрь 2026 г."
+  },
+  "errors": [],
+  "periodScope": {
+    "label": "октябрь 2026 г.",
+    "history": "Показано 6 из 12 · Все даты",
+    "budget": {
+      "spent": 179500,
+      "limit": 250000,
+      "ratio": 0.718,
+      "left": 70500
+    },
+    "selected": 2
+  },
+  "mobile": {
+    "viewport": 390,
+    "pageWidth": 390,
+    "height": 3377,
+    "navWidth": 358,
+    "navScrollWidth": 955,
+    "smallButtons": [
+      {
+        "name": "Этот месяц",
+        "width": 59,
+        "height": 28
+      },
+      {
+        "name": "Прошлый месяц",
+        "width": 83,
+        "height": 28
+      },
+      {
+        "name": "Этот год",
+        "width": 47,
+        "height": 28
+      },
+      {
+        "name": "Всё время",
+        "width": 56,
+        "height": 28
+      },
+      {
+        "name": "Выбрать даты",
+        "width": 71,
+        "height": 28
+      },
+      {
+        "name": "Создать первую цель",
+        "width": 132,
+        "height": 18
+      },
+      {
+        "name": "Все операции",
+        "width": 92,
+        "height": 18
+      },
+      {
+        "name": "Повторить Курс английского",
+        "width": 21,
+        "height": 24
+      },
+      {
+        "name": "Редактировать Курс английского",
+        "width": 21,
+        "height": 24
+      },
+      {
+        "name": "Удалить Курс английского",
+        "width": 21,
+        "height": 24
+      }
+    ]
+  },
+  "twoTabs": {
+    "afterAdd": 13,
+    "afterOtherTabSave": {
+      "operations": 12,
+      "found": false
+    }
+  },
+  "futureDate": {
+    "before": 480500,
+    "after": 490500,
+    "futureDate": "2026-11-06",
+    "displayed": "490 500 ₸"
+  },
+  "importDemo": {
+    "operations": 13,
+    "demo": 12,
+    "expectedBackupBudget": 100000,
+    "actualBudget": 250000,
+    "message": "Копия объединена. Добавлено записей: 1. Совпадения пропущены."
+  },
+  "tabletLinks": [
+    {
+      "title": "Обзор",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Операции",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Аналитика",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Бюджет",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Цели",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Советы",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Корзина",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Личный кабинет",
+      "text": "",
+      "ariaLabel": null
+    },
+    {
+      "title": "Данные",
+      "text": "",
+      "ariaLabel": null
+    }
+  ]
+}

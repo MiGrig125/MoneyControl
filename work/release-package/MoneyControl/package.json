@@ -1,0 +1,15 @@
+{
+  "name": "moneycontrol",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Локальный менеджер личных финансов",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "test": "node tests/release.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1"
+  },
+  "engines": { "node": ">=20" }
+}
